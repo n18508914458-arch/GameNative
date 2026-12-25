@@ -96,6 +96,7 @@ import app.gamenative.utils.ConversionTracker
 import com.posthog.PostHog
 import app.gamenative.ui.component.AchievementOverlay
 import app.gamenative.ui.component.ConnectionStatusBanner
+import app.gamenative.ui.component.RemoteAnnouncementDialog
 import app.gamenative.ui.component.GameInviteOverlay
 import app.gamenative.service.epic.EpicService
 import app.gamenative.service.gog.GOGService
@@ -476,6 +477,9 @@ fun PluviaMain(
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
     val scope = rememberCoroutineScope()
+
+    // Fetch remote announcements without blocking the app's startup path.
+    RemoteAnnouncementDialog()
 
     val state by viewModel.state.collectAsStateWithLifecycle()
 
