@@ -10,7 +10,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import app.gamenative.BuildConfig
 import app.gamenative.PrefManager
@@ -39,7 +38,6 @@ private data class RemoteAnnouncement(
 
 @Composable
 fun RemoteAnnouncementDialog() {
-    val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
     var announcement by remember { mutableStateOf<RemoteAnnouncement?>(null) }
 
