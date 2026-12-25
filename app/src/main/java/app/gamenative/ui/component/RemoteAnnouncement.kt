@@ -1,7 +1,5 @@
 package app.gamenative.ui.component
 
-import android.content.Intent
-import.net.Uri
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
