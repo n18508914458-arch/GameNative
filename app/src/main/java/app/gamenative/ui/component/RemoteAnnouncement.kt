@@ -9,12 +9,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalUriHandler
 import app.gamenative.BuildConfig
 import app.gamenative.PrefManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -39,6 +41,7 @@ private data class RemoteAnnouncement(
 @Composable
 fun RemoteAnnouncementDialog() {
     val uriHandler = LocalUriHandler.current
+    val scope = rememberCoroutineScope()
     var announcement by remember { mutableStateOf<RemoteAnnouncement?>(null) }
 
     LaunchedEffect(Unit) {
@@ -83,8 +86,10 @@ fun RemoteAnnouncementDialog() {
 
     val item = announcement ?: return
     fun dismiss() {
-        PrefManager.setString(DISMISSED_ANNOUNCEMENT_KEY, item.id)
-        announcement = null
+        scope.launch {
+            PrefManager.setStringAndAwait(DISMISSED_ANNOUNCEMENT_KEY, item.id)
+            announcement = null
+        }
     }
 
     AlertDialog(
