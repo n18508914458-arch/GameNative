@@ -140,6 +140,11 @@ object PrefManager {
         setPref(stringPreferencesKey(key), value)
     }
 
+    /** Persist a string preference before the caller continues. */
+    suspend fun setStringAndAwait(key: String, value: String) {
+        editPrefs { pref -> pref[stringPreferencesKey(key)] = value }
+    }
+
     fun getFloat(key: String, defaultValue: Float): Float =
         getPref(floatPreferencesKey(key), defaultValue)
 
