@@ -64,6 +64,7 @@ async function saveData(){
 
 export default {
   async fetch(request, env) {
+    try {
     const url = new URL(request.url);
     const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 
@@ -147,6 +148,17 @@ export default {
       }
     }
 
-    return new Response("Not found", { status: 404 });
+      return new Response("Not found", { status: 404 });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error("GameNative announcement Worker exception:", message);
+      return Response.json(
+        { error: "Worker internal error", message },
+        {
+          status: 500,
+          headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+        }
+      );
+    }
   }
 };
