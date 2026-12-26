@@ -1,9 +1,6 @@
 name: Build GameNative APK
 
 on:
-  push:
-    branches:
-      - feature/remote-announcements
   workflow_dispatch:
 
 permissions:
