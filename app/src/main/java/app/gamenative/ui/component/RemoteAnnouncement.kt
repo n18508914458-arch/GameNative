@@ -15,8 +15,8 @@ import androidx.compose.ui.platform.LocalUriHandler
 import app.gamenative.BuildConfig
 import app.gamenative.PrefManager
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -34,8 +34,6 @@ private data class RemoteAnnouncement(
     val body: String,
     val buttonText: String,
     val buttonUrl: String,
-    val minVersionCode: Long,
-    val maxVersionCode: Long,
 )
 
 @Composable
@@ -74,8 +72,6 @@ fun RemoteAnnouncementDialog() {
                         body = body,
                         buttonText = json.optString("buttonText", "").trim(),
                         buttonUrl = json.optString("buttonUrl", "").trim(),
-                        minVersionCode = min,
-                        maxVersionCode = max,
                     )
                 } finally {
                     connection.disconnect()
