@@ -25,7 +25,7 @@ import java.net.URL
  * Remote announcement client. Set ENDPOINT to the deployed Cloudflare Worker URL.
  * All network access runs on Dispatchers.IO and failures are deliberately non-fatal.
  */
-private const val ENDPOINT = "https://REPLACE-WITH-YOUR-WORKER.workers.dev/api/announcement"
+private const val ENDPOINT = "https://gamenative-announcements.mstrdtch.workers.dev/api/announcement"
 private const val DISMISSED_ANNOUNCEMENT_KEY = "remote_announcement_dismissed_id"
 
 private data class RemoteAnnouncement(
